@@ -1,0 +1,461 @@
+---
+import Icon from './Icon.astro'
+import './style.css'
+interface Props {
+  lang: 'uk' | 'en'
+}
+const { lang } = Astro.props
+const t = (uk: string, en: string) => (lang === 'uk' ? uk : en)
+const name = t('Владислав Сіпаков', 'Vladyslav Sipakov')
+const title = name + ' — Android Software Engineer'
+const description = t(
+  'Розробляю Android-застосунки та IT-рішення для бізнесу. Понад 7 років досвіду в розробці програмного забезпечення.',
+  'I build Android apps and IT solutions for businesses. Over 7 years of experience in software development.',
+)
+const email = 'vladsipakovwork@gmail.com'
+const linkedin = 'https://www.linkedin.com/in/vlad-sipakov-674658169/'
+const github = 'https://github.com/droiddevvlad'
+const nav = {
+  about: t('Про мене', 'About'),
+  experience: t('Досвід', 'Experience'),
+  services: t('Послуги', 'Services'),
+  skills: t('Навички', 'Skills'),
+  education: t('Освіта', 'Education'),
+  contacts: t('Контакти', 'Contact'),
+}
+const services = [
+  [
+    'phone',
+    t('Android-розробка', 'Android development'),
+    t(
+      'Створюю застосунки на Kotlin і Java, додаю нові функції та підключаю API.',
+      'I build apps in Kotlin and Java, add features and integrate APIs.',
+    ),
+  ],
+  [
+    'code',
+    t('Аудит і рефакторинг', 'Code review & refactoring'),
+    t(
+      'Знаходжу причини збоїв, спрощую архітектуру та покриваю ключові сценарії тестами.',
+      'I track down crashes, simplify app architecture and write tests for critical user flows.',
+    ),
+  ],
+  [
+    'store',
+    t('Інтернет-магазини', 'Online stores'),
+    t(
+      'Налаштовую магазини на платформі Хорошоп і супроводжую запуск від першої сторінки до публікації.',
+      'I set up Horoshop stores and manage the process from the first page through launch.',
+    ),
+  ],
+] as const
+const android = 'Android Software Engineer'
+const jobs = [
+  {
+    date: t('Чер 2026 — дотепер', 'Jun 2026 — Present'),
+    company: 'Freelance',
+    role: 'Software Engineer',
+    body: t(
+      'Самостійно розробив і запустив інтернет-магазин на платформі Хорошоп. Вів проєкт від початкового налаштування до публікації.',
+      'Built and launched an online store on Horoshop, independently managing the project from initial setup through launch.',
+    ),
+  },
+  {
+    date: t('Бер 2025 — Лис 2025', 'Mar 2025 — Nov 2025'),
+    company: t('Збройні Сили України', 'Armed Forces of Ukraine'),
+    role: t(
+      'Заступник командира роти з психологічної підтримки',
+      'Deputy Company Commander for Psychological Support',
+    ),
+    body: t(
+      'Допомагав командуванню в роботі з особовим складом. Координував щоденні завдання та обмін інформацією в роті.',
+      'Supported company leadership in managing personnel. Coordinated daily tasks and communication within the unit.',
+    ),
+  },
+  {
+    date: t('Лис 2021 — Лют 2025', 'Nov 2021 — Feb 2025'),
+    company: 'SoftServe',
+    role: android,
+    product: 'Teladoc Health',
+    url: 'https://www.teladochealth.com/start/mobile',
+    body: t(
+      'У мобільному застосунку Teladoc Health пацієнти можуть записатися на онлайн-консультацію та оновити дані про своє здоров’я.',
+      'The Teladoc Health mobile app lets patients request a virtual visit and update their medical history.',
+    ),
+    points: [
+      t(
+        'Розробляв дизайн-систему для Android за макетами команди дизайнерів Teladoc Health.',
+        'Developed the Android design system based on mockups from the Teladoc Health design team.',
+      ),
+      t(
+        'Створював компоненти інтерфейсу відповідно до вимог доступності WCAG.',
+        'Built accessible UI components in line with WCAG guidelines.',
+      ),
+      t(
+        'Адаптував компоненти Material для Jetpack Compose на рівні вихідного коду Android Open Source Project (AOSP).',
+        'Customized Jetpack Compose Material components at the source level using the Android Open Source Project (AOSP).',
+      ),
+      t(
+        'Налаштував процеси безперервної інтеграції та доставки змін (CI/CD).',
+        'Implemented continuous integration and delivery (CI/CD) pipelines.',
+      ),
+      t(
+        'Проводив рев’ю коду та допомагав інженерам розвивати технічні навички.',
+        'Reviewed code and mentored fellow engineers.',
+      ),
+    ],
+  },
+  {
+    date: t('Сер 2020 — Вер 2021', 'Aug 2020 — Sep 2021'),
+    company: 'AgileVision.io',
+    role: android,
+    product: 'Storeroom Logix',
+    url: 'https://www.storeroomlogix.com/',
+    body: t(
+      'Платформа допомагає постачальникам відстежувати запаси на складах клієнтів і вчасно їх поповнювати.',
+      'The platform helps suppliers track stock at customer sites and plan replenishment.',
+    ),
+    points: [
+      t(
+        'Розробляв Android-застосунок для системи, у якій запасами клієнта керує постачальник (VMI).',
+        'Developed the Android app for a vendor-managed inventory (VMI) system.',
+      ),
+      t(
+        'Реалізовував функції для роботи з IoT-обладнанням, зокрема RFID-системами, розумними полицями й автоматами видачі товарів.',
+        'Delivered features for IoT equipment, including RFID systems, smart shelves and industrial vending machines.',
+      ),
+    ],
+  },
+  {
+    date: t('Лип 2019 — Тра 2020', 'Jul 2019 — May 2020'),
+    company: 'DataScope Systems',
+    role: android,
+    product: 'DataTouch',
+    url: 'https://www.datascopesystems.com/product/project-delivery/datatouch/',
+    body: t(
+      'У DataTouch підрядники узгоджують щоденні роботи на будівельному майданчику й заздалегідь бачать, де перетинаються робочі зони різних бригад.',
+      'Construction teams use DataTouch to coordinate daily work across subcontractors and spot overlapping work zones before crews arrive on site.',
+    ),
+    points: [
+      t(
+        'Виправляв критичні помилки в застарілому коді, підвищуючи стабільність Android-застосунку.',
+        'Improved Android app stability by fixing critical issues in the legacy codebase.',
+      ),
+      t(
+        'Додавав нові функції до застосунку відповідно до бізнес-вимог.',
+        'Implemented new app features based on business requirements.',
+      ),
+    ],
+  },
+]
+const skills = [
+  'Kotlin',
+  'Java',
+  'Android SDK',
+  'Jetpack Compose',
+  'Clean Architecture',
+  'MVVM',
+  'SOLID',
+  'Coroutines',
+  'Flow',
+  'RxJava',
+  'Hilt',
+  'Dagger 2',
+  'Retrofit',
+  'OkHttp',
+  'JUnit',
+  'Mockito',
+  'TDD',
+  'Git',
+  'CI/CD',
+  'Firebase',
+  'MQTT',
+  'Horoshop',
+  'HTML',
+  'CSS',
+  'JavaScript',
+  'Excel',
+  'AI / LLM',
+]
+const base = import.meta.env.SITE_URL || import.meta.env.CF_PAGES_URL
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="profile" />
+    {base && (
+      <>
+        <link rel="canonical" href={new URL(Astro.url.pathname, base)} />
+        <link rel="alternate" hreflang="uk" href={new URL('/', base)} />
+        <link rel="alternate" hreflang="en" href={new URL('/en/', base)} />
+        <meta property="og:image" content={new URL('/vlad.png', base).href} />
+      </>
+    )}
+    <link rel="icon" href="/favicon.svg" />
+    <script is:inline>
+      try {
+        document.documentElement.dataset.theme =
+          localStorage.getItem('theme') || 'light'
+      } catch {}
+    </script>
+  </head>
+  <body id="top">
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="#top">
+          <img src="/favicon.svg" alt="" width="39" height="39" />
+          Vlad Sipakov
+        </a>
+        <nav id="nav">
+          {Object.entries(nav).map(([id, label]) => (
+            <a href={'#' + id}>{label}</a>
+          ))}
+        </nav>
+        <div class="controls">
+          <div class="langs">
+            <a
+              href="/"
+              lang="uk"
+              aria-current={lang === 'uk' ? 'page' : undefined}
+            >
+              UA
+            </a>
+            <a
+              href="/en/"
+              lang="en"
+              aria-current={lang === 'en' ? 'page' : undefined}
+            >
+              EN
+            </a>
+          </div>
+          <button id="theme" aria-label={t('Змінити тему', 'Toggle theme')}>
+            <Icon name="moon" />
+            <Icon name="sun" />
+          </button>
+          <button
+            id="menu"
+            aria-label={t('Меню', 'Menu')}
+            aria-controls="nav"
+            aria-expanded="false"
+          >
+            <Icon name="menu" />
+          </button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <section id="about">
+        <div class="wrap hero">
+          <div class="intro">
+            <span class="status">
+              {t('Відкритий до співпраці', 'Available for work')}
+            </span>
+            <h1>{name}</h1>
+            <p class="role">{android}</p>
+            <p class="summary">{description}</p>
+            <div class="actions">
+              <a class="btn primary" href={'mailto:' + email}>
+                <Icon name="mail" />
+                {t('Зв’язатися', 'Get in touch')}
+              </a>
+              <a class="btn" href="/Vlad_Sipakov_CV_Resume_new.pdf" download>
+                <Icon name="download" />
+                {t('Завантажити CV', 'Download CV')}
+              </a>
+            </div>
+            <div class="meta">
+              <span>
+                <Icon name="pin" />
+                {t('Чернігів, Україна', 'Chernihiv, Ukraine')}
+              </span>
+              <a href={linkedin}>
+                <Icon name="linkedin" />
+                LinkedIn ↗
+              </a>
+              <a href={github}>
+                <Icon name="github" />
+                GitHub ↗
+              </a>
+            </div>
+          </div>
+          <div class="portrait">
+            <img
+              src="/vlad.png"
+              alt={name}
+              width="724"
+              height="543"
+              fetchpriority="high"
+            />
+            <span class="symbol">
+              <Icon name="code" />
+            </span>
+            <div class="years">
+              <strong>7+</strong>
+              <span>
+                {t('років', 'years of')}
+                <br />
+                {t('досвіду', 'experience')}
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="experience" class="wrap block">
+        <h2>{t('Досвід роботи', 'Work experience')}</h2>
+        {jobs.map(({ date, company, role, body, product, url, points }) => (
+          <article class="job">
+            <span>{date}</span>
+            <div>
+              <h3>{company}</h3>
+              <b>{role}</b>
+              {product && (
+                <a class="product" href={url}>
+                  {product} ↗
+                </a>
+              )}
+              <p>{body}</p>
+              {points && (
+                <ul>
+                  {points.map((point) => (
+                    <li>{point}</li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </article>
+        ))}
+      </section>
+      <section id="services" class="wrap block">
+        <h2>{nav.services}</h2>
+        <div class="cards">
+          {services.map(([icon, label, body]) => (
+            <article>
+              <i>
+                <Icon name={icon} />
+              </i>
+              <h3>{label}</h3>
+              <p>{body}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+      <section id="skills" class="wrap block">
+        <h2>{nav.skills}</h2>
+        <div class="tags">
+          {skills.map((skill) => (
+            <span>{skill}</span>
+          ))}
+        </div>
+        <p>{t('Англійська мова', 'English')} · B1 (Intermediate)</p>
+      </section>
+      <section id="education" class="wrap block">
+        <h2>{nav.education}</h2>
+        <article class="job">
+          <span>2015 — 2021</span>
+          <div>
+            <h3>
+              {t(
+                'Магістр комп’ютерної інженерії',
+                'Master’s in Computer Engineering',
+              )}
+            </h3>
+            <b>
+              {t(
+                'Національний університет «Чернігівська політехніка»',
+                'Chernihiv Polytechnic National University',
+              )}
+            </b>
+            <p>
+              {t(
+                'Спеціальність 123 «Комп’ютерна інженерія»',
+                'Field of study 123 · Computer Engineering',
+              )}
+            </p>
+            <a class="product" href="https://cs.stu.cn.ua/">
+              {t(
+                'Кафедра інформаційних та комп’ютерних систем',
+                'Department of Information and Computer Systems',
+              )} ↗
+            </a>
+            <div class="publication">
+              <strong>{t('Наукова публікація у співавторстві', 'Co-authored publication')}</strong>
+              <a class="product" href="https://tst.stu.cn.ua/article/view/200356">
+                {t(
+                  'Динамічний аналіз послідовностей API-викликів ОС Android',
+                  'Dynamic Analysis of API Call Sequences in Android',
+                )} ↗
+              </a>
+              <p>{t('«Технічні науки та технології», 2019, № 4 (18), с. 85–91', 'Technical Sciences and Technologies, 2019, 4 (18), pp. 85–91')}</p>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+    <footer id="contacts">
+      <div class="wrap block">
+        <h2>{nav.contacts}</h2>
+        <p>
+          {t(
+            'Маєте вакансію чи проєкт? Напишіть мені.',
+            'Have a job opening or a project in mind? Get in touch.',
+          )}
+        </p>
+        <div class="actions">
+          <a href={'mailto:' + email}>
+            <Icon name="mail" />
+            {email}
+          </a>
+          <a href={linkedin}>
+            <Icon name="linkedin" />
+            LinkedIn ↗
+          </a>
+          <a href={github}>
+            <Icon name="github" />
+            GitHub ↗
+          </a>
+          <a href="#top" aria-label={t('Нагору', 'Back to top')}>
+            <Icon name="up" />
+          </a>
+        </div>
+      </div>
+    </footer>
+    <script>
+      const root = document.documentElement
+      document.querySelector('#theme')!.addEventListener('click', () => {
+        const theme = root.dataset.theme === 'dark' ? 'light' : 'dark'
+        root.dataset.theme = theme
+        try {
+          localStorage.setItem('theme', theme)
+        } catch {}
+      })
+      const menu = document.querySelector('#menu')!
+      const nav = document.querySelector('nav')!
+      function toggle(open: boolean) {
+        menu.setAttribute('aria-expanded', String(open))
+        nav.classList.toggle('open', open)
+      }
+      menu.addEventListener('click', () =>
+        toggle(!nav.classList.contains('open')),
+      )
+      nav.addEventListener('click', () => toggle(false))
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && nav.classList.contains('open')) {
+          toggle(false)
+          menu.focus()
+        }
+      })
+      document
+        .querySelectorAll<HTMLAnchorElement>('.langs a')
+        .forEach((link) => {
+          link.addEventListener('click', () => (link.hash = location.hash))
+        })
+    </script>
+  </body>
+</html>

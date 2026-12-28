@@ -1,0 +1,19 @@
+# Dependencies and generated files
+node_modules/
+.astro/
+dist/
+.wrangler/
+
+# Local settings and credentials
+.env*
+.dev.vars*
+.aws/
+.codex/
+.agents/
+*.log
+.DS_Store
+.idea/
+.vscode/
+
+# Keep the downloadable copy in public/ only
+/Vlad_Sipakov_CV_Resume_new.pdf
